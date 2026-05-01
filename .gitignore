@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+._*
+
+# 编辑器/工具
+.claude/
+_metadata/
+.idea/
+.vscode/
+
+# 临时下载目录（用户本地的图片不应入库）
+rednote_imgs/
+
+# Python 缓存（生成图标脚本相关）
+__pycache__/
+*.pyc
+
+# 构建产物
+*.zip
+*.crx

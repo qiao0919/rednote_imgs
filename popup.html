@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>小红薯图集收藏夹</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="logo">🍓</div>
+      <div class="title">
+        <div class="name">小红薯图集收藏夹</div>
+        <div class="sub">悄悄收藏可爱的图，从不外传～</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num" id="total">0</div>
+        <div class="stat-label">总收藏 ✨</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="last">—</div>
+        <div class="stat-label">最近一篇 💗</div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="tip-row">
+        <span class="dot">🌸</span>
+        打开任意一篇小红书笔记
+      </div>
+      <div class="tip-row">
+        <span class="dot">🎀</span>
+        点页面右下角的「收藏图集」按钮
+      </div>
+      <div class="tip-row">
+        <span class="dot">🍰</span>
+        图片会保存到 <code>下载/rednote_imgs/</code>
+      </div>
+      <div class="tip-row">
+        <span class="dot">📎</span>
+        文件名形如 <code>www.xiaohongshu.com_explore_xxx_1.jpg</code><br/>
+        把 <code>_</code> 还原成 <code>/</code> 就是原笔记链接啦
+      </div>
+    </div>
+
+    <div class="last-link" id="lastLinkWrap" style="display:none;">
+      <div class="last-link-label">上次收藏的笔记</div>
+      <a id="lastLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+
+    <div class="footer">made with 💖 for 小红薯</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+/* —— 小红薯图集收藏夹 浮动按钮 & toast 样式 —— */
+
+#rednote-collector-btn {
+  all: unset;
+  position: fixed;
+  right: 28px;
+  bottom: 96px;
+  z-index: 2147483600;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 18px 12px 14px;
+
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+
+  background: linear-gradient(135deg, #ff7ba0 0%, #ff4d7a 55%, #ff2e4d 100%);
+  border: 2px solid #ffe6ee;
+  border-radius: 999px;
+  box-shadow:
+    0 6px 18px rgba(255, 46, 77, 0.35),
+    0 2px 6px rgba(255, 46, 77, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  user-select: none;
+
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.2s ease,
+              filter 0.2s ease;
+  animation: rnc-float 3.4s ease-in-out infinite;
+}
+
+#rednote-collector-btn::before {
+  /* 一圈淡淡的光晕 */
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgba(255, 182, 200, 0.55), rgba(255, 182, 200, 0));
+  z-index: -1;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+#rednote-collector-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow:
+    0 10px 24px rgba(255, 46, 77, 0.45),
+    0 3px 8px rgba(255, 46, 77, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  filter: brightness(1.04);
+}
+
+#rednote-collector-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+#rednote-collector-btn .rnc-btn-emoji {
+  font-size: 18px;
+  line-height: 1;
+  transform: translateY(-1px);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.15));
+}
+
+#rednote-collector-btn .rnc-btn-text {
+  font-size: 14px;
+}
+
+#rednote-collector-btn .rnc-btn-spark {
+  font-size: 12px;
+  opacity: 0.85;
+  animation: rnc-spark 1.6s ease-in-out infinite;
+}
+
+#rednote-collector-btn.rnc-btn-busy {
+  pointer-events: none;
+  filter: saturate(0.7) brightness(0.95);
+  animation: rnc-pulse 0.9s ease-in-out infinite;
+}
+
+@keyframes rnc-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+@keyframes rnc-spark {
+  0%, 100% { transform: scale(1) rotate(0deg);   opacity: 0.85; }
+  50%      { transform: scale(1.25) rotate(15deg); opacity: 1; }
+}
+
+@keyframes rnc-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.05); }
+}
+
+/* —— Toast —— */
+
+#rednote-collector-toast {
+  position: fixed;
+  left: 50%;
+  top: 80px;
+  transform: translate(-50%, -10px);
+  z-index: 2147483601;
+
+  padding: 10px 18px;
+  max-width: 80vw;
+
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #5a1a2b;
+  white-space: nowrap;
+
+  background: linear-gradient(135deg, #fff5f7 0%, #ffe1e9 100%);
+  border: 1.5px solid #ffc5d3;
+  border-radius: 16px;
+  box-shadow:
+    0 10px 30px rgba(255, 46, 77, 0.18),
+    0 2px 6px rgba(255, 46, 77, 0.10);
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#rednote-collector-toast.rnc-toast-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+#rednote-collector-toast.rnc-toast-ok {
+  background: linear-gradient(135deg, #fff0f5 0%, #ffd6e3 100%);
+  border-color: #ff8fb0;
+  color: #8a1638;
+}
+
+#rednote-collector-toast.rnc-toast-warn {
+  background: linear-gradient(135deg, #fff8e6 0%, #ffe9b8 100%);
+  border-color: #ffce6b;
+  color: #7a4a00;
+}
+
+#rednote-collector-toast.rnc-toast-err {
+  background: linear-gradient(135deg, #ffeaea 0%, #ffc8c8 100%);
+  border-color: #ff8585;
+  color: #7a1a1a;
+}
